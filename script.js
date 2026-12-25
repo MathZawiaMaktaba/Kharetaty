@@ -25,7 +25,7 @@ const semesters = [
     label: "الفصل\nالثالث",
     courses: [
       { id: "calc3", name: "حسبان 3", prereqs: ["calc2"] },
-      { id: "statics", name: "إستاتيكا", prereqs: ["geo2"] },
+      { id: "statics", name: "إستاتيكا", prereqs: ["geo2", "calc2"] },
       { id: "lin1", name: "جبر خطي 1", prereqs: ["found2"] },
       { id: "real1", name: "تحليل حقيقي 1", prereqs: ["found2"] },
       { id: "stat2", name: "إحصاء رياضي", prereqs: ["stat1"] },
@@ -96,6 +96,7 @@ const links = [
 
   { from: "geo1", to: "geo2", color: "#2563eb" },
   { from: "geo2", to: "statics", color: "#2563eb" },
+  { from: "calc2", to: "statics", color: "#dc2626" }, // السهم المضاف من حسبان 2 إلى إستاتيكا
   { from: "statics", to: "dynamics", color: "#2563eb" },
   { from: "dynamics", to: "anamech", color: "#2563eb" },
   { from: "anamech", to: "fluid", color: "#2563eb" },
