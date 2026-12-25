@@ -1,225 +1,290 @@
 const semesters = [
   {
-    num: 1,
-    label: "الفصل الأول",
+    label: "الفصل\nالأول",
     courses: [
-      { id: "CALC1", name: "حسبان 1", prereqs: [] },
-      { id: "ANAGEOM", name: "هندسة تحليلية", prereqs: [] },
-      { id: "FOUND1", name: "أسس رياضيات 1", prereqs: [] },
-      { id: "AR1", name: "لغة عربية 1", prereqs: [] },
-      { id: "EN1", name: "لغة إنجليزية 1", prereqs: [] },
-      { id: "CS_INTRO", name: "مقدمة في علم الحاسوب", prereqs: [] }
+      { id: "calc1", name: "حسبان 1", prereqs: [] },
+      { id: "geo1", name: "هندسة تحليلية", prereqs: [] },
+      { id: "found1", name: "أسس رياضيات 1", prereqs: [] },
+      { id: "ar1", name: "لغة عربية 1", prereqs: [] },
+      { id: "en1", name: "لغة إنجليزية 1", prereqs: [] },
+      { id: "cs1", name: "مقدمة حاسوب", prereqs: [] }
     ]
   },
   {
-    num: 2,
-    label: "الفصل الثاني",
+    label: "الفصل\nالثاني",
     courses: [
-      { id: "CALC2", name: "حسبان 2", prereqs: ["CALC1"] },
-      { id: "SPAGEOM", name: "هندسة فضائية", prereqs: ["ANAGEOM"] },
-      { id: "FOUND2", name: "أسس رياضيات 2", prereqs: ["FOUND1"] },
-      { id: "AR2", name: "لغة عربية 2", prereqs: ["AR1"] },
-      { id: "TERM_EN1", name: "مصطلحات إنجليزية 1", prereqs: ["EN1"] },
-      { id: "STAT_INTRO", name: "مقدمة في علم الإحصاء", prereqs: ["CS_INTRO"] }
+      { id: "calc2", name: "حسبان 2", prereqs: ["calc1"] },
+      { id: "geo2", name: "هندسة فضائية", prereqs: ["geo1"] },
+      { id: "found2", name: "أسس رياضيات 2", prereqs: ["found1"] },
+      { id: "ar2", name: "لغة عربية 2", prereqs: ["ar1"] },
+      { id: "en2", name: "مصطلحات إنجليزية 1", prereqs: ["en1"] },
+      { id: "stat1", name: "مقدمة إحصاء", prereqs: [] }
     ]
   },
   {
-    num: 3,
-    label: "الفصل الثالث",
+    label: "الفصل\nالثالث",
     courses: [
-      { id: "CALC3", name: "حسبان 3", prereqs: ["CALC2"] },
-      { id: "STATICS", name: "إستاتيكا", prereqs: ["SPAGEOM"] },
-      { id: "LIN1", name: "جبر خطي 1", prereqs: ["FOUND2"] },
-      { id: "REAL1", name: "تحليل حقيقي 1", prereqs: ["FOUND2"] },
-      { id: "MATH_STAT", name: "إحصاء رياضي", prereqs: ["STAT_INTRO"] },
-      { id: "PROG", name: "برمجة حاسوب", prereqs: ["CS_INTRO"] }
+      { id: "calc3", name: "حسبان 3", prereqs: ["calc2"] },
+      { id: "statics", name: "إستاتيكا", prereqs: ["geo2"] },
+      { id: "lin1", name: "جبر خطي 1", prereqs: ["found2"] },
+      { id: "real1", name: "تحليل حقيقي 1", prereqs: ["found2"] },
+      { id: "stat2", name: "إحصاء رياضي", prereqs: ["stat1"] },
+      { id: "prog", name: "برمجة حاسوب", prereqs: ["cs1"] }
     ]
   },
   {
-    num: 4,
-    label: "الفصل الرابع",
+    label: "الفصل\nالرابع",
     courses: [
-      { id: "ODE1", name: "معادلات عادية 1", prereqs: ["CALC3"] },
-      { id: "DYN", name: "ديناميكا", prereqs: ["STATICS"] },
-      { id: "LIN2", name: "جبر خطي 2", prereqs: ["LIN1"] },
-      { id: "REAL2", name: "تحليل حقيقي 2", prereqs: ["REAL1"] },
-      { id: "VEC_CALC", name: "تحليل حقيقي متجهي", prereqs: ["CALC3", "REAL1"] }
+      { id: "ode1", name: "معادلات عادية 1", prereqs: ["calc3"] },
+      { id: "dynamics", name: "ديناميكا", prereqs: ["statics"] },
+      { id: "lin2", name: "جبر خطي 2", prereqs: ["lin1"] },
+      { id: "real2", name: "تحليل حقيقي 2", prereqs: ["real1", "calc3"] },
+      { id: "vec", name: "تحليل متجهي", prereqs: ["calc3"] }
     ]
   },
   {
-    num: 5,
-    label: "الفصل الخامس",
+    label: "الفصل\nالخامس",
     courses: [
-      { id: "ODE2", name: "معادلات عادية 2", prereqs: ["ODE1"] },
-      { id: "ANAMECH", name: "ميكانيكا تحليلية", prereqs: ["DYN"] },
-      { id: "COMP1", name: "تحليل عقدي 1", prereqs: ["REAL2"] },
-      { id: "ABS1", name: "جبر مجرد 1", prereqs: ["LIN2"] },
-      { id: "NUM1", name: "تحليل عددي 1", prereqs: ["PROG", "REAL2"] }
+      { id: "ode2", name: "معادلات عادية 2", prereqs: ["ode1"] },
+      { id: "anamech", name: "ميكانيكا تحليلية", prereqs: ["dynamics"] },
+      { id: "comp1", name: "تحليل عقدي 1", prereqs: ["real2"] },
+      { id: "alg1", name: "جبر مجرد 1", prereqs: ["lin2"] },
+      { id: "num1", name: "تحليل عددي 1", prereqs: ["prog"] }
     ]
   },
   {
-    num: 6,
-    label: "الفصل السادس",
+    label: "الفصل\nالسادس",
     courses: [
-      { id: "PDE1", name: "معادلات جزئية 1", prereqs: ["ODE2"] },
-      { id: "METH1", name: "طرق رياضية 1", prereqs: ["ANAMECH"] },
-      { id: "COMP2", name: "تحليل عقدي 2", prereqs: ["COMP1"] },
-      { id: "ABS2", name: "جبر مجرد 2", prereqs: ["ABS1"] },
-      { id: "NUM2", name: "تحليل عددي 2", prereqs: ["NUM1"] }
+      { id: "pde1", name: "معادلات جزئية 1", prereqs: ["ode2"] },
+      { id: "mm1", name: "طرق رياضية 1", prereqs: ["calc3"] },
+      { id: "comp2", name: "تحليل عقدي 2", prereqs: ["comp1"] },
+      { id: "alg2", name: "جبر مجرد 2", prereqs: ["alg1"] },
+      { id: "num2", name: "تحليل عددي 2", prereqs: ["num1"] }
     ]
   },
   {
-    num: 7,
-    label: "الفصل السابع",
+    label: "الفصل\nالسابع",
     courses: [
-      { id: "INTEG", name: "معادلات تكاملية", prereqs: ["PDE1"] },
-      { id: "METH2", name: "طرق رياضية 2", prereqs: ["METH1"] },
-      { id: "TOPO1", name: "توبولوجي 1", prereqs: ["COMP2", "REAL2"] },
-      { id: "ELEC1", name: "إختياري 1", prereqs: ["ABS2"] },
-      { id: "NUM_APP", name: "تطبيقات عددية", prereqs: ["NUM2"] }
+      { id: "inteq", name: "معادلات تكاملية", prereqs: ["pde1"] },
+      { id: "mm2", name: "طرق رياضية 2", prereqs: ["mm1"] },
+      { id: "topo1", name: "توبولوجي 1", prereqs: ["comp2"] },
+      { id: "elec1", name: "إختياري 1", prereqs: [] },
+      { id: "numapp", name: "تطبيقات عددية", prereqs: ["num1"] }
     ]
   },
   {
-    num: 8,
-    label: "الفصل الثامن",
+    label: "الفصل\nالثامن",
     courses: [
-      { id: "PDE2", name: "معادلات جزئية 2", prereqs: ["INTEG"] },
-      { id: "FLUID", name: "ميكانيكا الموائع", prereqs: ["METH2"] },
-      { id: "TOPO2", name: "توبولوجي 2", prereqs: ["TOPO1"] },
-      { id: "ELEC2", name: "إختياري 2", prereqs: ["ELEC1"] },
-      { id: "GRAD", name: "مشروع تخرج", prereqs: ["NUM_APP"] }
+      { id: "pde2", name: "معادلات جزئية 2", prereqs: ["pde1"] },
+      { id: "fluid", name: "ميكانيكا الموائع", prereqs: ["anamech"] },
+      { id: "topo2", name: "توبولوجي 2", prereqs: ["topo1"] },
+      { id: "elec2", name: "إختياري 2", prereqs: ["elec1"] },
+      { id: "grad", name: "🎓 مشروع تخرج", prereqs: [] }
     ]
   }
 ];
 
-const board = document.getElementById("mapBoard");
-const svg = document.getElementById("linksSvg");
-const infoBar = document.getElementById("infoBar");
+const links = [
+  { from: "cs1", to: "prog", color: "#1e293b" },
+  { from: "prog", to: "num1", color: "#1e293b" },
+  { from: "num1", to: "numapp", color: "#1e293b" },
+  { from: "num1", to: "num2", color: "#1e293b" },
+
+  { from: "ar1", to: "ar2", color: "#16a34a" },
+  { from: "stat1", to: "stat2", color: "#0284c7" },
+  { from: "en1", to: "en2", color: "#64748b" },
+
+  { from: "geo1", to: "geo2", color: "#2563eb" },
+  { from: "geo2", to: "statics", color: "#2563eb" },
+  { from: "statics", to: "dynamics", color: "#2563eb" },
+  { from: "dynamics", to: "anamech", color: "#2563eb" },
+  { from: "anamech", to: "fluid", color: "#2563eb" },
+
+  { from: "calc1", to: "calc2", color: "#dc2626" },
+  { from: "calc2", to: "calc3", color: "#dc2626" },
+  { from: "calc3", to: "ode1", color: "#dc2626" },
+  { from: "ode1", to: "ode2", color: "#dc2626" },
+  { from: "ode2", to: "pde1", color: "#dc2626" },
+  { from: "pde1", to: "inteq", color: "#dc2626" },
+  { from: "pde1", to: "pde2", color: "#dc2626" },
+  { from: "calc3", to: "vec", color: "#dc2626" },
+  { from: "calc3", to: "real2", color: "#dc2626" },
+  { from: "calc3", to: "mm1", color: "#dc2626" },
+  { from: "mm1", to: "mm2", color: "#dc2626" },
+
+  { from: "found1", to: "found2", color: "#0d9488" },
+  { from: "found2", to: "lin1", color: "#0d9488" },
+  { from: "lin1", to: "lin2", color: "#0d9488" },
+  { from: "lin2", to: "alg1", color: "#0d9488" },
+  { from: "alg1", to: "alg2", color: "#0d9488" },
+  { from: "found2", to: "real1", color: "#0d9488" },
+  { from: "real1", to: "real2", color: "#0d9488" },
+  { from: "real2", to: "comp1", color: "#0d9488" },
+  { from: "comp1", to: "comp2", color: "#0d9488" },
+  { from: "comp2", to: "topo1", color: "#0d9488" },
+  { from: "topo1", to: "topo2", color: "#0d9488" },
+
+  { from: "elec1", to: "elec2", color: "#64748b" }
+];
+
+const courseMap = {};
+const rowsContainer = document.getElementById("roadmapRows");
+const svg = document.getElementById("links-svg");
+const wrapper = document.getElementById("roadmapWrapper");
+const infoTitle = document.getElementById("infoTitle");
+const infoDetails = document.getElementById("infoDetails");
+const closeBarBtn = document.getElementById("closeBarBtn");
+const toggleLinesBtn = document.getElementById("toggleLinesBtn");
 const resetBtn = document.getElementById("resetBtn");
 
-const courseMap = new Map();
-semesters.forEach(s => s.courses.forEach(c => courseMap.set(c.id, c)));
+let selectedId = null;
+let linesVisible = true;
 
-function renderBoard() {
-  semesters.forEach(sem => {
-    const row = document.createElement("div");
-    row.className = "semester-row";
+semesters.forEach((sem) => {
+  const row = document.createElement("div");
+  row.className = "semester-row";
 
-    sem.courses.forEach(course => {
-      const card = document.createElement("div");
-      card.className = "course-card";
-      card.id = `card-${course.id}`;
-      card.dataset.id = course.id;
-      card.textContent = course.name;
-      card.addEventListener("click", () => selectCourse(course.id));
-      row.appendChild(card);
-    });
+  const badge = document.createElement("div");
+  badge.className = "sem-badge";
+  badge.innerText = sem.label;
+  row.appendChild(badge);
 
-    // ملء الفراغ في الفصول التي تحتوي على 5 مواد للحفاظ على محاذاة العمود
-    const missing = 6 - sem.courses.length;
-    for (let i = 0; i < missing; i++) {
-      const spacer = document.createElement("div");
-      row.appendChild(spacer);
-    }
+  const group = document.createElement("div");
+  group.className = "courses-group";
 
-    const badge = document.createElement("div");
-    badge.className = "semester-badge";
-    badge.textContent = sem.label;
-    row.appendChild(badge);
-
-    board.appendChild(row);
+  sem.courses.forEach((c) => {
+    courseMap[c.id] = c;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "course-card";
+    card.dataset.id = c.id;
+    card.textContent = c.name;
+    card.addEventListener("click", () => selectCourse(c.id));
+    group.appendChild(card);
   });
 
-  requestAnimationFrame(drawLinks);
-}
+  row.appendChild(group);
+  rowsContainer.appendChild(row);
+});
 
 function drawLinks() {
-  svg.querySelectorAll(".link-path").forEach(p => p.remove());
+  svg.innerHTML = "";
+  const wrapRect = wrapper.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${wrapRect.width} ${wrapRect.height}`);
 
-  const boardRect = board.getBoundingClientRect();
-  svg.setAttribute("width", board.scrollWidth);
-  svg.setAttribute("height", board.scrollHeight);
+  links.forEach((link, idx) => {
+    const fromEl = document.querySelector(`.course-card[data-id="${link.from}"]`);
+    const toEl = document.querySelector(`.course-card[data-id="${link.to}"]`);
+    if (!fromEl || !toEl) return;
 
-  courseMap.forEach(course => {
-    const target = document.getElementById(`card-${course.id}`);
-    if (!target) return;
-    const tRect = target.getBoundingClientRect();
+    const r1 = fromEl.getBoundingClientRect();
+    const r2 = toEl.getBoundingClientRect();
 
-    course.prereqs.forEach(preId => {
-      const source = document.getElementById(`card-${preId}`);
-      if (!source) return;
-      const sRect = source.getBoundingClientRect();
+    const x1 = r1.left - wrapRect.left + r1.width / 2;
+    const y1 = r1.bottom - wrapRect.top;
+    const x2 = r2.left - wrapRect.left + r2.width / 2;
+    const y2 = r2.top - wrapRect.top;
 
-      const x1 = sRect.left - boardRect.left + sRect.width / 2;
-      const y1 = sRect.bottom - boardRect.top;
+    const midOffset = ((idx % 3) - 1) * 3;
+    const midY = (y1 + y2) / 2 + midOffset;
 
-      const x2 = tRect.left - boardRect.left + tRect.width / 2;
-      const y2 = tRect.top - boardRect.top;
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const d = `M ${x1} ${y1} L ${x1} ${midY} L ${x2} ${midY} L ${x2} ${y2}`;
+    path.setAttribute("d", d);
+    path.setAttribute("stroke", link.color);
+    path.classList.add("link-path");
+    path.dataset.from = link.from;
+    path.dataset.to = link.to;
 
-      const dy = Math.max(24, (y2 - y1) * 0.5);
-      const d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
-
-      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-      path.setAttribute("d", d);
-      path.setAttribute("class", "link-path");
-      path.setAttribute("marker-end", "url(#arrow-default)");
-      path.dataset.from = preId;
-      path.dataset.to = course.id;
-      svg.appendChild(path);
-    });
-  });
-}
-
-function getAllPrereqs(id, visited = new Set()) {
-  const course = courseMap.get(id);
-  if (!course) return visited;
-  for (const preId of course.prereqs) {
-    if (!visited.has(preId)) {
-      visited.add(preId);
-      getAllPrereqs(preId, visited);
+    if (!linesVisible && !selectedId) {
+      path.classList.add("hidden-lines");
     }
-  }
-  return visited;
+
+    svg.appendChild(path);
+  });
+
+  if (selectedId) applyHighlight(selectedId);
 }
 
 function selectCourse(id) {
-  const course = courseMap.get(id);
-  const prereqs = getAllPrereqs(id);
-  const active = new Set([id, ...prereqs]);
-
-  document.querySelectorAll(".course-card").forEach(card => {
-    const cid = card.dataset.id;
-    card.classList.remove("selected", "prereq", "dimmed");
-    if (cid === id) card.classList.add("selected");
-    else if (prereqs.has(cid)) card.classList.add("prereq");
-    else card.classList.add("dimmed");
-  });
-
-  svg.querySelectorAll(".link-path").forEach(path => {
-    const isActive = active.has(path.dataset.from) && active.has(path.dataset.to);
-    path.classList.toggle("active", isActive);
-    path.classList.toggle("dimmed", !isActive);
-    path.setAttribute("marker-end", isActive ? "url(#arrow-active)" : "url(#arrow-default)");
-  });
-
-  if (prereqs.size === 0) {
-    infoBar.innerHTML = `المادة: <span class="cur">${course.name}</span> — لا توجد متطلبات سابقة.`;
-  } else {
-    const list = [...prereqs].map(pid => courseMap.get(pid).name).join(" ← ");
-    infoBar.innerHTML = `المادة: <span class="cur">${course.name}</span> | المتطلبات السابقة (${prereqs.size}): <span class="pre">${list}</span>`;
+  if (selectedId === id) {
+    clearSelection();
+    return;
   }
+  selectedId = id;
+  applyHighlight(id);
 }
 
-function resetView() {
-  document.querySelectorAll(".course-card").forEach(c => c.classList.remove("selected", "prereq", "dimmed"));
-  svg.querySelectorAll(".link-path").forEach(p => {
-    p.classList.remove("active", "dimmed");
-    p.setAttribute("marker-end", "url(#arrow-default)");
+function applyHighlight(id) {
+  const course = courseMap[id];
+  const prereqIds = course.prereqs || [];
+  const nextIds = links.filter((l) => l.from === id).map((l) => l.to);
+
+  document.querySelectorAll(".course-card").forEach((card) => {
+    const cid = card.dataset.id;
+    card.classList.remove("selected", "is-prereq", "is-next", "dimmed");
+
+    if (cid === id) {
+      card.classList.add("selected");
+    } else if (prereqIds.includes(cid)) {
+      card.classList.add("is-prereq");
+    } else if (nextIds.includes(cid)) {
+      card.classList.add("is-next");
+    } else {
+      card.classList.add("dimmed");
+    }
   });
-  infoBar.textContent = "اضغط على أي مادة لإضاءة جميع المواد التي يجب دراستها قبلها.";
+
+  document.querySelectorAll(".link-path").forEach((path) => {
+    path.classList.remove("active-prereq", "active-next", "dimmed", "hidden-lines");
+    if (path.dataset.to === id) {
+      path.classList.add("active-prereq");
+    } else if (path.dataset.from === id) {
+      path.classList.add("active-next");
+    } else {
+      path.classList.add("dimmed");
+    }
+  });
+
+  const prereqNames = prereqIds.length
+    ? prereqIds.map((p) => courseMap[p].name).join("، ")
+    : "لا توجد متطلبات سابقة";
+  const nextNames = nextIds.length
+    ? nextIds.map((n) => courseMap[n].name).join("، ")
+    : "لا توجد مواد معتمدة عليها مباشرة";
+
+  infoTitle.textContent = course.name;
+  infoDetails.innerHTML = `<strong>المتطلبات السابقة:</strong> ${prereqNames}<br><strong>تفتح مواد:</strong> ${nextNames}`;
+  closeBarBtn.style.display = "inline-block";
 }
 
-resetBtn.addEventListener("click", resetView);
-window.addEventListener("resize", drawLinks);
-renderBoard();
+function clearSelection() {
+  selectedId = null;
+  document.querySelectorAll(".course-card").forEach((card) => {
+    card.classList.remove("selected", "is-prereq", "is-next", "dimmed");
+  });
+  document.querySelectorAll(".link-path").forEach((path) => {
+    path.classList.remove("active-prereq", "active-next", "dimmed");
+    if (!linesVisible) path.classList.add("hidden-lines");
+  });
+  infoTitle.textContent = "اضغطي على أي مادة لعرض مسارها";
+  infoDetails.textContent = "سيتم تظليل المتطلبات السابقة باللون الأحمر، والمواد التي تفتحها باللون الأخضر.";
+  closeBarBtn.style.display = "none";
+}
 
+toggleLinesBtn.addEventListener("click", () => {
+  linesVisible = !linesVisible;
+  toggleLinesBtn.textContent = linesVisible ? "إخفاء الخطوط" : "إظهار الخطوط";
+  if (!selectedId) {
+    document.querySelectorAll(".link-path").forEach((path) => {
+      path.classList.toggle("hidden-lines", !linesVisible);
+    });
+  }
+});
+
+resetBtn.addEventListener("click", clearSelection);
+closeBarBtn.addEventListener("click", clearSelection);
+
+window.addEventListener("resize", drawLinks);
+window.addEventListener("load", drawLinks);
+setTimeout(drawLinks, 150);
