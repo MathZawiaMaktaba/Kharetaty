@@ -5,85 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>خارطة بكالوريوس الرياضيات - ماث زاوية</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-top: #e8d5b5;
-      --bg-bottom: #c4a982;
-      --navy: #0f1e3a;
-      --card-bg: #ffffff;
-      --text-dark: #1a202c;
-      --border-soft: rgba(15, 30, 58, 0.14);
-      --c-black: #1e293b;
-      --c-green: #16a34a;
-      --c-gray: #64748b;
-      --c-sky: #0284c7;
-      --c-blue: #2563eb;
-      --c-red: #dc2626;
-      --c-teal: #0d9488;
-    }
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+  <header>
+    <div class="brand-row">
+      <div class="logo-badge">∑</div>
+      <div class="brand-text">
+        <h1>ماث زاوية - قسم الرياضيات</h1>
+        <p>خريطة البكالوريوس التفاعلية</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="btn-ctrl" id="toggleLinesBtn">إخفاء الخطوط</button>
+      <button class="btn-ctrl secondary" id="resetBtn">إلغاء التحديد</button>
+    </div>
+  </header>
 
-    body {
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-      min-height: 100vh;
-      color: var(--text-dark);
-      padding-bottom: 92px; /* مساحة للشريط السفلي الثابت */
-      overflow-x: hidden;
-    }
+  <main class="roadmap-wrapper" id="roadmapWrapper">
+    <svg id="links-svg"></svg>
+    <div class="roadmap-rows" id="roadmapRows"></div>
+  </main>
 
-    /* الهيدر العلوي */
-    header {
-      text-align: center;
-      padding: 14px 12px 10px;
-      background: rgba(255, 255, 255, 0.45);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(15, 30, 58, 0.1);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
+  <footer class="bottom-bar" id="bottomBar">
+    <div class="bottom-inner">
+      <div class="info-content">
+        <div class="info-title" id="infoTitle">اضغطي على أي مادة لعرض مسارها</div>
+        <div class="info-details" id="infoDetails">سيتم تظليل المتطلبات السابقة باللون الأحمر، والمواد التي تفتحها باللون الأخضر.</div>
+      </div>
+      <button class="btn-close" id="closeBarBtn" style="display: none;">إلغاء</button>
+    </div>
+  </footer>
 
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--navy);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      box-shadow: 0 3px 8px rgba(15, 30, 58, 0.25);
-    }
-
-    .brand-text h1 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      font-size: 11px;
-      color: #475569;
-      font-weight: 600;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: center
+  <script src="script.js"></script>
+</body>
+</html>
