@@ -1,48 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خارطة بكالوريوس - ماث زاوية</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
+  <title>خارطة بكالوريوس الرياضيات - ماث زاوية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #e8d5b5;
+      --bg-bottom: #c4a982;
+      --navy: #0f1e3a;
+      --card-bg: #ffffff;
+      --text-dark: #1a202c;
+      --border-soft: rgba(15, 30, 58, 0.14);
+      --c-black: #1e293b;
+      --c-green: #16a34a;
+      --c-gray: #64748b;
+      --c-sky: #0284c7;
+      --c-blue: #2563eb;
+      --c-red: #dc2626;
+      --c-teal: #0d9488;
+    }
 
-  <header>
-    <div class="brand">
-      <h1>خارطة بكالوريوس</h1>
-      <span>math-zawia</span>
-    </div>
-    <div class="controls">
-      <div class="legend">
-        <span><i class="dot selected"></i> المادة المختارة</span>
-        <span><i class="dot prereq"></i> المتطلبات السابقة</span>
-      </div>
-      <button id="resetBtn" class="btn-reset">إعادة ضبط</button>
-    </div>
-  </header>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
 
-  <main class="map-scroll">
-    <div class="map-board" id="mapBoard">
-      <svg id="linksSvg" class="links-svg">
-        <defs>
-          <marker id="arrow-default" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b" />
-          </marker>
-          <marker id="arrow-active" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#38bdf8" />
-          </marker>
-        </defs>
-      </svg>
-      <!-- تُبنى الفصول والمواد عبر script.js -->
-    </div>
-  </main>
+    body {
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      color: var(--text-dark);
+      padding-bottom: 92px; /* مساحة للشريط السفلي الثابت */
+      overflow-x: hidden;
+    }
 
-  <footer class="info-bar" id="infoBar">
-    اضغط على أي مادة لإضاءة جميع المواد التي يجب دراستها قبلها.
-  </footer>
+    /* الهيدر العلوي */
+    header {
+      text-align: center;
+      padding: 14px 12px 10px;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(15, 30, 58, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
 
-  <script src="script.js"></script>
-</body>
-</html>
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 3px 8px rgba(15, 30, 58, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center
