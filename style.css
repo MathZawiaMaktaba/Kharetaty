@@ -176,7 +176,10 @@ body {
 }
 
 .hero-logo {
+  width: 100%;
   max-width: 80px;
   height: auto;
+  object-fit: contain;
   display: block;
 }
+
