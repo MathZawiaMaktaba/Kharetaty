@@ -1,7 +1,7 @@
 const semesters = [
   {
     num: 1,
-    label: "الفصل الأول",
+    label: "1 - الفصل الأول",
     courses: [
       { id: "CALC1", name: "حسبان 1", prereqs: [] },
       { id: "ANAGEOM", name: "هندسة تحليلية", prereqs: [] },
@@ -13,7 +13,7 @@ const semesters = [
   },
   {
     num: 2,
-    label: "الفصل الثاني",
+    label: "2 - الفصل الثاني",
     courses: [
       { id: "CALC2", name: "حسبان 2", prereqs: ["CALC1"] },
       { id: "SPAGEOM", name: "هندسة فضائية", prereqs: ["ANAGEOM"] },
@@ -25,7 +25,7 @@ const semesters = [
   },
   {
     num: 3,
-    label: "الفصل الثالث",
+    label: "3 - الفصل الثالث",
     courses: [
       { id: "CALC3", name: "حسبان 3", prereqs: ["CALC2"] },
       { id: "STATICS", name: "إستاتيكا", prereqs: ["CALC2"] },
@@ -37,7 +37,7 @@ const semesters = [
   },
   {
     num: 4,
-    label: "الفصل الرابع",
+    label: "4 - الفصل الرابع",
     courses: [
       { id: "ODE1", name: "معادلات عادية 1", prereqs: ["CALC3"] },
       { id: "DYN", name: "ديناميكا", prereqs: ["STATICS"] },
@@ -48,7 +48,7 @@ const semesters = [
   },
   {
     num: 5,
-    label: "الفصل الخامس",
+    label: "5 - الفصل الخامس",
     courses: [
       { id: "ODE2", name: "معادلات عادية 2", prereqs: ["ODE1"] },
       { id: "ANAMECH", name: "ميكانيكا تحليلية", prereqs: ["DYN"] },
@@ -59,7 +59,7 @@ const semesters = [
   },
   {
     num: 6,
-    label: "الفصل السادس",
+    label: "6 - الفصل السادس",
     courses: [
       { id: "PDE1", name: "معادلات جزئية 1", prereqs: ["ODE2"] },
       { id: "METH1", name: "طرق رياضية 1", prereqs: ["ODE2"] },
@@ -70,7 +70,7 @@ const semesters = [
   },
   {
     num: 7,
-    label: "الفصل السابع",
+    label: "7 - الفصل السابع",
     courses: [
       { id: "INTEG", name: "معادلات تكاملية", prereqs: ["PDE1"] },
       { id: "METH2", name: "طرق رياضية 2", prereqs: ["METH1"] },
@@ -81,7 +81,7 @@ const semesters = [
   },
   {
     num: 8,
-    label: "الفصل الثامن",
+    label: "8 - الفصل الثامن",
     courses: [
       { id: "PDE2", name: "معادلات جزئية 2", prereqs: ["INTEG"] },
       { id: "FLUID", name: "ميكانيكا الموائع", prereqs: ["METH2"] },
@@ -107,6 +107,12 @@ function renderBoard() {
     const row = document.createElement("div");
     row.className = "semester-row";
 
+    // وضع رقم واسم الفصل أولاً ليظهر على اليمين في اتجاه RTL
+    const badge = document.createElement("div");
+    badge.className = "semester-badge";
+    badge.textContent = sem.label;
+    row.appendChild(badge);
+
     sem.courses.forEach(course => {
       const card = document.createElement("div");
       card.className = "course-card";
@@ -122,11 +128,6 @@ function renderBoard() {
       const spacer = document.createElement("div");
       row.appendChild(spacer);
     }
-
-    const badge = document.createElement("div");
-    badge.className = "semester-badge";
-    badge.textContent = sem.label;
-    row.appendChild(badge);
 
     board.appendChild(row);
   });
