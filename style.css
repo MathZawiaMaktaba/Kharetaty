@@ -52,12 +52,12 @@ body {
 
 .main-logo {
   display: block;
-  margin: 20px auto;
-  width: 220px;
-  max-width: 90vw;
+  margin: 16px auto 24px;
+  width: min(92vw, 420px);
+  max-width: 100%;
   height: auto;
+  border-radius: 14px;
 }
-
 
 .corner-logo {
   position: absolute;
