@@ -1,7 +1,9 @@
 :root {
-  --bg: #111827;
-  --board-bg: #d9be94;
-  --sem-bg: #1f2937;
+  --bg: #e6d5b8;          /* خلفية الموقع بيجية */
+  --board-bg: #d9be94;    /* لون الخريطة البيجي */
+  --navy: #0b2d4d;        /* أزرق غامق مطابق للشعار */
+  --navy-deep: #071e34;
+  --sem-bg: #0b2d4d;
   --card-bg: #f8fafc;
   --card-text: #0f172a;
   --border: #94a3b8;
@@ -21,12 +23,11 @@
 
 body {
   background: var(--bg);
-  color: #f8fafc;
+  color: var(--navy);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
-
 
 /* بطاقة الشعار العلوية */
 .logo-banner-wrap {
@@ -34,7 +35,7 @@ body {
   display: flex;
   justify-content: center;
   padding: 0 12px 12px;
-  background: #0f172a;
+  background: var(--navy);
 }
 
 .logo-banner {
@@ -42,23 +43,23 @@ body {
   width: 100%;
   max-width: 720px;
   background: var(--banner-bg);
-  border-radius: 0 0 18px 18px;
+  border-radius: 0;
   padding: 20px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 24px rgba(7, 30, 52, 0.35);
 }
 
 .main-logo {
   display: block;
-  margin: 16px auto 24px;
-  width: min(92vw, 420px);
+  margin: 18px auto 22px;
+  width: min(94vw, 480px);
   max-width: 100%;
   height: auto;
   border-radius: 0;
+  box-shadow: 0 10px 26px rgba(7, 30, 52, 0.32);
 }
-
 
 .corner-logo {
   position: absolute;
@@ -70,8 +71,9 @@ body {
 }
 
 header {
-  background: #0f172a;
-  border-bottom: 1px solid #334155;
+  background: var(--navy);
+  color: #f8fafc;
+  border-bottom: 2px solid var(--navy-deep);
   padding: 14px 20px;
   display: flex;
   flex-wrap: wrap;
@@ -86,7 +88,7 @@ header {
 
 .brand span {
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: #cbd5e1;
 }
 
 .controls {
@@ -100,7 +102,7 @@ header {
   display: flex;
   gap: 12px;
   font-size: 0.85rem;
-  color: #cbd5e1;
+  color: #e2e8f0;
 }
 
 .dot {
@@ -114,15 +116,15 @@ header {
 .dot.prereq { background: var(--prereq-glow); }
 
 .btn-reset {
-  background: #334155;
+  background: #1e3a5f;
   color: #fff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 7px 14px;
   border-radius: 8px;
   cursor: pointer;
 }
 .btn-reset:hover {
-  background: #475569;
+  background: #2b4f7c;
 }
 
 .map-scroll {
@@ -139,6 +141,11 @@ header {
   margin: 0 auto;
   background: var(--board-bg);
   border-radius: 20px;
+  border: 2px solid rgba(11, 45, 77, 0.22);
+  /* ظل عميق خلف الخريطة البيجية بدرجة الأزرق الداكن للشعار */
+  box-shadow:
+    0 18px 36px rgba(11, 45, 77, 0.45),
+    0 0 0 8px rgba(11, 45, 77, 0.14);
   padding: 20px 14px;
   display: flex;
   flex-direction: column;
@@ -236,8 +243,9 @@ header {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(15, 23, 42, 0.96);
-  border-top: 1px solid #334155;
+  background: rgba(11, 45, 77, 0.97);
+  color: #f8fafc;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   padding: 12px 20px;
   font-size: 0.9rem;
   z-index: 20;
@@ -249,11 +257,11 @@ header {
 @media (max-width: 600px) {
   .logo-banner {
     padding: 16px 12px;
-    border-radius: 0 0 14px 14px;
+    border-radius: 0;
   }
 
   .main-logo {
-    width: 135px;
+    width: 94vw;
   }
 
   .corner-logo {
@@ -271,6 +279,9 @@ header {
     min-width: 560px;
     gap: 36px;
     padding: 16px 10px;
+    box-shadow:
+      0 14px 28px rgba(11, 45, 77, 0.45),
+      0 0 0 6px rgba(11, 45, 77, 0.14);
   }
 
   .semester-row {
