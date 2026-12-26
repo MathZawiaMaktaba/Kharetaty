@@ -152,12 +152,6 @@ body {
 .course-card.dimmed {
   opacity: 0.25;
 }
-.hero-logo {
-  width: clamp(260px, 60vw, 650px);
-  height: auto;
-  object-fit: contain;
-  display: block;
-}
 
 .course-card.selected {
   border-color: var(--selected);
@@ -213,16 +207,3 @@ body {
     font-size: 0.66rem;
   }
 }
-.top-hero {
-  padding: 12px 20px 8px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-logo {
-  max-width: 140px;
-  height: auto;
-  display: block;
-}
-
