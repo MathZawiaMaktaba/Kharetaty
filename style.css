@@ -30,7 +30,7 @@ body {
 
 .logo-space {
   width: 100%;
-  height: 60px;
+  height: 330px;
   background: var(--bg);
 }
 
@@ -167,18 +167,4 @@ body {
   .semester-badge {
     font-size: 0.66rem;
   }
-}
-.top-hero {
-  padding: 0px 20px 8px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-}
-
-header img.hero-logo,
-.hero-logo {
-  width: 80px !important;
-  max-width: 80px !important;
-  height: auto !important;
-  max-height: 80px !important;
 }
