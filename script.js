@@ -74,6 +74,7 @@ const container = document.getElementById("semestersContainer");
 const board = document.getElementById("mapBoard");
 const svg = document.getElementById("linksSvg");
 const infoBar = document.getElementById("infoBar");
+const resetBtn = document.getElementById("resetBtn");
 let selectedCourse = null;
 
 SEMESTERS.forEach((sem) => {
@@ -154,7 +155,7 @@ function applyHighlight() {
       p.classList.remove("active", "dimmed");
       p.setAttribute("marker-end", "url(#arrow)");
     });
-    infoBar.textContent = "اضغط على أي مادة لعرض سلسلة المتطلبات السابقة لها.";
+    if (infoBar) infoBar.textContent = "اضغط على أي مادة لعرض سلسلة المتطلبات السابقة لها.";
     return;
   }
 
@@ -177,13 +178,17 @@ function applyHighlight() {
   });
 
   const listText = prereqSet.size ? [...prereqSet].join("، ") : "لا توجد متطلبات سابقة";
-  infoBar.innerHTML = `المادة: <span class="cur">${selectedCourse}</span> | المتطلبات السابقة: <span class="pre">${listText}</span>`;
+  if (infoBar) {
+    infoBar.innerHTML = `المادة: <span class="cur">${selectedCourse}</span> | المتطلبات السابقة: <span class="pre">${listText}</span>`;
+  }
 }
 
-document.getElementById("resetBtn").addEventListener("click", () => {
-  selectedCourse = null;
-  applyHighlight();
-});
+if (resetBtn) {
+  resetBtn.addEventListener("click", () => {
+    selectedCourse = null;
+    applyHighlight();
+  });
+}
 
 window.addEventListener("resize", () => {
   renderLinks();
