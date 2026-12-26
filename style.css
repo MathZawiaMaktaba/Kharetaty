@@ -168,3 +168,15 @@ body {
     font-size: 0.66rem;
   }
 }
+.top-hero {
+  padding: 0px 20px 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-logo {
+  max-width: 140px;
+  height: auto;
+  display: block;
+}
