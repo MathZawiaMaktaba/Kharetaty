@@ -3,28 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ماث زاوية</title>
+  <title>خريطة مقررات الرياضيات</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="top-hero">
+    <div class="hero-title">خريطة المتطلبات السابقة</div>
+    <button class="btn-reset" id="resetBtn" type="button">إعادة التعيين</button>
+  </div>
 
-  <img src="Untitled303_20261224201515.jpg" alt="شعار قسم الرياضيات" class="main-logo" />
-
-  <main class="map-scroll">
+  <div class="map-scroll">
     <div class="map-board" id="mapBoard">
-      <svg id="linksSvg" class="links-svg">
+      <svg class="links-svg" id="linksSvg" aria-hidden="true">
         <defs>
-          <marker id="arrow-default" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b" />
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7d5a44"></path>
           </marker>
-          <marker id="arrow-active" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#38bdf8" />
+          <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"></path>
           </marker>
         </defs>
       </svg>
-      <!-- تُبنى الفصول والمواد عبر script.js -->
+      <div id="semestersContainer"></div>
     </div>
-  </main>
+  </div>
+
+  <div class="info-bar" id="infoBar">
+    اضغط على أي مادة لعرض سلسلة المتطلبات السابقة لها.
+  </div>
 
   <script src="script.js"></script>
 </body>
