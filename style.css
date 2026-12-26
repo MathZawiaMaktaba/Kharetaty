@@ -175,11 +175,10 @@ body {
   align-items: flex-start;
 }
 
+header img.hero-logo,
 .hero-logo {
-  width: 100%;
-  max-width: 80px;
-  height: auto;
-  object-fit: contain;
-  display: block;
+  width: 80px !important;
+  max-width: 80px !important;
+  height: auto !important;
+  max-height: 80px !important;
 }
-
