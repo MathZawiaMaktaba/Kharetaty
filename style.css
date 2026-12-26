@@ -7,12 +7,13 @@
   --card-bg: #f8fafc;
   --card-text: #0f172a;
   --border: #94a3b8;
-  --selected: #f59e0b;
-  --prereq: #0284c7;
-  --prereq-glow: #38bdf8;
-  --line: #475569;
+  --selected: #4a342a;      /* بني إسبريسو للمادة المختارة */
+  --prereq: #395886;        /* أزرق داكن للمتطلبات السابقة */
+  --prereq-glow: #628ecb;   /* توهج أزرق متوسط واضح */
+  --line: #7d5a44;          /* بني كاكاو للخطوط والأسهم */
   --banner-bg: #0b2d4d;
 }
+
 
 
 * {
