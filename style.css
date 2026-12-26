@@ -56,8 +56,9 @@ body {
   width: min(92vw, 420px);
   max-width: 100%;
   height: auto;
-  border-radius: 14px;
+  border-radius: 0;
 }
+
 
 .corner-logo {
   position: absolute;
