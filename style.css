@@ -1,17 +1,16 @@
 :root {
-  --bg: #e6d5b8;
-  --board-bg: #d9be94;
-  --navy: #0b2d4d;
+  --bg: #e6d5b8;          /* خلفية الموقع بيجية */
+  --board-bg: #D9BE94;    /* لون الخريطة البيجي */
+  --navy: #0b2d4d;        /* أزرق غامق مطابق للشعار */
   --navy-deep: #071e34;
   --sem-bg: #0b2d4d;
   --card-bg: #f8fafc;
   --card-text: #0f172a;
   --border: #94a3b8;
-  --selected: #4a342a;
-  --selected-glow: #b2967d; /* توهج الزر الحالي */
-  --prereq: #395886;
-  --prereq-glow: #628ecb;   /* توهج المتطلبات السابقة */
-  --line: #7d5a44;
+  --selected: #122D46;
+  --prereq: #50382C;
+  --prereq-glow: #845C43;
+  --line: #475569;
   --banner-bg: #0b2d4d;
 }
 
