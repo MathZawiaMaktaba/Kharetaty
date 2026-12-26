@@ -1,14 +1,17 @@
 :root {
-  /* ألوان المادة المختارة (من لوحة الأزرق) */
-  --selected: #395886;        /* الخلفية الرئيسية للزر المختار */
-  --selected-border: #8AAEE0; /* الإطار/الحافة الفاتحة حول الزر */
-  --selected-text: #F0F3FA;   /* لون النص داخل الزر المختار */
-
-  /* ألوان المواد التي تسبقها / الأخرى (من لوحة البيج) */
-  --prereq: #D7C9B8;          /* الخلفية الرئيسية (Khaki) */
-  --prereq-border: #B2967D;   /* الإطار/الحافة (Camel) */
-  --prereq-text: #4A342A;     /* لون النص (Espresso) */
-  --prereq-hover: #F5F1EA;    /* خلفية خفيفة عند التمرير (Linen) */
+  --bg: #e6d5b8;          /* خلفية الموقع بيجية */
+  --board-bg: #d9be94;    /* لون الخريطة البيجي */
+  --navy: #0b2d4d;        /* أزرق غامق مطابق للشعار */
+  --navy-deep: #071e34;
+  --sem-bg: #0b2d4d;
+  --card-bg: #f8fafc;
+  --card-text: #0f172a;
+  --border: #94a3b8;
+  --selected: #122D46;
+  --prereq: #0284c7;
+  --prereq-glow: #38bdf8;
+  --line: #475569;
+  --banner-bg: #0b2d4d;
 }
 
 
