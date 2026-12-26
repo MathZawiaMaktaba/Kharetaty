@@ -197,11 +197,11 @@ function getAllPrereqs(id, visited = new Set()) {
 }
 
 function selectCourse(id) {
-  selectedCourseId = id;
-  const course = courseMap.get(id);
-  const directPrereqs = course.prereqs.map(pid => courseMap.get(pid)?.name).filter(Boolean);
-  const allPrereqs = getAllPrereqs(id);
-  const active = new Set([id, ...allPrereqs]);
+  if (selectedCourseId === id) {
+    resetView();
+    return;
+  }
+
 
   document.querySelectorAll(".course-card").forEach(card => {
     const cid = card.dataset.id;
