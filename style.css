@@ -172,11 +172,11 @@ body {
   padding: 0px 20px 8px;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .hero-logo {
-  max-width: 140px;
+  max-width: 80px;
   height: auto;
   display: block;
 }
