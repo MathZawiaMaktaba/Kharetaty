@@ -9,6 +9,7 @@
   --prereq: #0284c7;
   --prereq-glow: #38bdf8;
   --line: #475569;
+  --banner-bg: #0b2d4d;
 }
 
 * {
@@ -24,6 +25,45 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+/* بطاقة الشعار العلوية */
+.logo-banner-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px 12px;
+  background: #0f172a;
+}
+
+.logo-banner {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  background: var(--banner-bg);
+  border-radius: 0 0 18px 18px;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.main-logo {
+  width: 170px;
+  max-width: 55%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.corner-logo {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 52px;
+  height: auto;
+  object-fit: contain;
 }
 
 header {
@@ -204,6 +244,21 @@ header {
 .info-bar .pre { color: #38bdf8; font-weight: 700; }
 
 @media (max-width: 600px) {
+  .logo-banner {
+    padding: 16px 12px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .main-logo {
+    width: 135px;
+  }
+
+  .corner-logo {
+    width: 40px;
+    top: 10px;
+    left: 10px;
+  }
+
   .map-scroll {
     overflow-x: auto;
     padding: 14px 8px 84px;
