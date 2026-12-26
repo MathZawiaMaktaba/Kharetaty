@@ -49,12 +49,17 @@ body {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
-l.main-logo {
-  display: block;
-  margin: 20px auto;
-  width: 80%;
-  max-width: 260px;
+.main-logo {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px; /* عدّلي الرقم حسب الحجم اللي يناسبك */
+  max-width: 90vw;
+  height: auto;
+  z-index: 1000;
 }
+
 
 .corner-logo {
   position: absolute;
