@@ -25,7 +25,6 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding-top: 150px; /* هذي بتدفع المحتوى لتحت */
 }
 
 
@@ -52,14 +51,11 @@ body {
 }
 
 .main-logo {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 220px; /* عدّلي الرقم حسب الحجم اللي يناسبك */
+  display: block;
+  margin: 20px auto;
+  width: 220px;
   max-width: 90vw;
   height: auto;
-  z-index: 1000;
 }
 
 
