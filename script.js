@@ -73,6 +73,7 @@ const PREREQS = {
 const container = document.getElementById("semestersContainer");
 const board = document.getElementById("mapBoard");
 const svg = document.getElementById("linksSvg");
+const infoBar = document.getElementById("infoBar");
 let selectedCourse = null;
 
 SEMESTERS.forEach((sem) => {
