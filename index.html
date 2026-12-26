@@ -3,39 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>خارطة بكالوريوس الرياضيات - ماث زاوية</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>خارطة بكالوريوس - ماث زاوية</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <header>
-    <div class="brand-row">
-      <div class="logo-badge">∑</div>
-      <div class="brand-text">
-        <h1>ماث زاوية - قسم الرياضيات</h1>
-        <p>خريطة البكالوريوس التفاعلية</p>
-      </div>
+    <div class="brand">
+      <h1>خارطة بكالوريوس</h1>
+      <span>math-zawia</span>
     </div>
     <div class="controls">
-      <button class="btn-ctrl" id="toggleLinesBtn">إخفاء الخطوط</button>
-      <button class="btn-ctrl secondary" id="resetBtn">إلغاء التحديد</button>
+      <div class="legend">
+        <span><i class="dot selected"></i> المادة المختارة</span>
+        <span><i class="dot prereq"></i> المتطلبات السابقة</span>
+      </div>
+      <button id="resetBtn" class="btn-reset">إعادة ضبط</button>
     </div>
   </header>
 
-  <main class="roadmap-wrapper" id="roadmapWrapper">
-    <svg id="links-svg"></svg>
-    <div class="roadmap-rows" id="roadmapRows"></div>
+  <main class="map-scroll">
+    <div class="map-board" id="mapBoard">
+      <svg id="linksSvg" class="links-svg">
+        <defs>
+          <marker id="arrow-default" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b" />
+          </marker>
+          <marker id="arrow-active" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#38bdf8" />
+          </marker>
+        </defs>
+      </svg>
+      <!-- تُبنى الفصول والمواد عبر script.js -->
+    </div>
   </main>
 
-  <footer class="bottom-bar" id="bottomBar">
-    <div class="bottom-inner">
-      <div class="info-content">
-        <div class="info-title" id="infoTitle">اضغطي على أي مادة لعرض مسارها</div>
-        <div class="info-details" id="infoDetails">سيتم تظليل المتطلبات السابقة باللون الأحمر، والمواد التي تفتحها باللون الأخضر.</div>
-      </div>
-      <button class="btn-close" id="closeBarBtn" style="display: none;">إلغاء</button>
-    </div>
+  <footer class="info-bar" id="infoBar">
+    اضغط على أي مادة لإضاءة جميع المواد التي يجب دراستها قبلها.
   </footer>
 
   <script src="script.js"></script>
