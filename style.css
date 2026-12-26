@@ -25,7 +25,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-top: 150px; /* هذي بتدفع المحتوى لتحت */
 }
+
 
 /* بطاقة الشعار العلوية */
 .logo-banner-wrap {
