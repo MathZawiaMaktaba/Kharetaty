@@ -1,16 +1,20 @@
 :root {
-  --bg: #111827;
+  --bg: #e6d5b8;
   --board-bg: #d9be94;
-  --sem-bg: #1f2937;
+  --navy: #0b2d4d;
+  --navy-deep: #071e34;
+  --sem-bg: #0b2d4d;
   --card-bg: #f8fafc;
   --card-text: #0f172a;
   --border: #94a3b8;
-  --selected: #f59e0b;
-  --prereq: #0284c7;
-  --prereq-glow: #38bdf8;
-  --line: #475569;
+  --selected: #4a342a;
+  --selected-glow: #b2967d; /* توهج الزر الحالي */
+  --prereq: #395886;
+  --prereq-glow: #628ecb;   /* توهج المتطلبات السابقة */
+  --line: #7d5a44;
   --banner-bg: #0b2d4d;
 }
+
 
 * {
   box-sizing: border-box;
