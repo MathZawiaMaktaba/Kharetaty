@@ -103,11 +103,14 @@ semesters.forEach(s => s.courses.forEach(c => courseMap.set(c.id, c)));
 let selectedCourseId = null;
 
 function renderBoard() {
+  if (!board || !svg) return;
+
+  board.querySelectorAll(".semester-row").forEach(row => row.remove());
+
   semesters.forEach(sem => {
     const row = document.createElement("div");
     row.className = "semester-row";
 
-    // وضع رقم واسم الفصل أولاً ليظهر على اليمين في اتجاه RTL
     const badge = document.createElement("div");
     badge.className = "semester-badge";
     badge.textContent = sem.label;
@@ -123,7 +126,7 @@ function renderBoard() {
       row.appendChild(card);
     });
 
-    const missing = 6 - sem.courses.length;
+    const missing = Math.max(0, 6 - sem.courses.length);
     for (let i = 0; i < missing; i++) {
       const spacer = document.createElement("div");
       row.appendChild(spacer);
@@ -136,6 +139,8 @@ function renderBoard() {
 }
 
 function drawLinks() {
+  if (!board || !svg) return;
+
   svg.querySelectorAll(".link-path").forEach(p => p.remove());
 
   const boardRect = board.getBoundingClientRect();
@@ -202,6 +207,15 @@ function selectCourse(id) {
     return;
   }
 
+  const course = courseMap.get(id);
+  if (!course) return;
+
+  selectedCourseId = id;
+  const allPrereqs = getAllPrereqs(id);
+  const active = new Set([id, ...allPrereqs]);
+  const directPrereqs = course.prereqs
+    .map(pid => courseMap.get(pid)?.name)
+    .filter(Boolean);
 
   document.querySelectorAll(".course-card").forEach(card => {
     const cid = card.dataset.id;
@@ -218,11 +232,16 @@ function selectCourse(id) {
     path.setAttribute("marker-end", isActive ? "url(#arrow-active)" : "url(#arrow-default)");
   });
 
+  if (!infoBar) return;
+
   if (allPrereqs.size === 0) {
     infoBar.innerHTML = `المادة: <span class="cur">${course.name}</span> — لا توجد متطلبات سابقة.`;
   } else {
     const directText = directPrereqs.join("، ");
-    const chainText = [...allPrereqs].map(pid => courseMap.get(pid).name).join(" ← ");
+    const chainText = [...allPrereqs]
+      .map(pid => courseMap.get(pid)?.name)
+      .filter(Boolean)
+      .join(" ← ");
     infoBar.innerHTML =
       `المادة: <span class="cur">${course.name}</span> | ` +
       `المباشر: <span class="pre">${directText}</span> | ` +
@@ -237,13 +256,17 @@ function resetView() {
     p.classList.remove("active", "dimmed");
     p.setAttribute("marker-end", "url(#arrow-default)");
   });
-  infoBar.textContent = "اضغط على أي مادة لإضاءة جميع المواد التي يجب دراستها قبلها.";
+  if (infoBar) {
+    infoBar.textContent = "اضغط على أي مادة لإضاءة جميع المواد التي يجب دراستها قبلها.";
+  }
 }
 
-resetBtn.addEventListener("click", resetView);
+if (resetBtn) {
+  resetBtn.addEventListener("click", resetView);
+}
 window.addEventListener("resize", () => requestAnimationFrame(drawLinks));
 
-if (typeof ResizeObserver !== "undefined") {
+if (typeof ResizeObserver !== "undefined" && board) {
   const observer = new ResizeObserver(() => requestAnimationFrame(drawLinks));
   observer.observe(board);
 }
